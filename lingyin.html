@@ -645,7 +645,7 @@ MeshoptDecoder.decodeGltfBufferAsync = (count, size, source, mode, filter) => {
 
 (async()=>{
 /* ───── 基础：数学、随机、噪声、贴图、数据解包 ───── */
-const VER='v1.3.12';
+const VER='v1.3.13';
 const $=i=>document.getElementById(i),T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),{sin,cos,PI,abs,min,max,hypot,floor,ceil,round,sqrt,exp,atan2,pow,sign,tan}=Math;
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const BT0=performance.now();let OPENED=false,LOST=false;
@@ -3034,8 +3034,8 @@ let guessLv=()=>{if(SOFT)return LN;if(SAFE)return LN-1;const c_=MCAP;try{const s
 const lvK=L=>{const n=NAT(),k=min(L.k,sqrt(L.mp*1e6/(innerWidth*innerHeight*n*n)));return k>.97?1:k};
 function setLv(i){i=clamp(i,0,LN);QL.i=i;const L=LV[i];UF.uLD.value=L.t;for(const m of[grassM,fernM,lvsM])m.q=L.g;GRU.gW.value=min(1.55,pow(L.g,-.3));post=L.p;U.sq.value=L.sq;U.nb.value=L.nb;U.nf.value=L.nf;setShSz(L.sz);setMS(L.ms);RF.d=true;const p=NAT()*lvK(L),ch=abs(p-pr)>.001||rfQ!==L.r;pr=p;rfQ=L.r;if(ch)size()}
 let DPX=null;function size(){const w=innerWidth,h=innerHeight,nat=NAT(),dp=devicePixelRatio||1,ok=DPX&&dp<=2&&abs(DPX[0]-w*dp)<2&&abs(DPX[1]-h*dp)<2,cw=ok?DPX[0]:round(w*nat),ch=ok?DPX[1]:round(h*nat);renderer.setDrawingBufferSize((cw+.01)/nat,(ch+.01)/nat,nat);camera.aspect=w/h;camera.near=.12;camera.far=6000;camera.updateProjectionMatrix();rfT.setSize(max(64,round(w*pr*rfQ)),max(64,round(h*pr*rfQ)));RF.d=true;FXU.px.value=pr;UPS.on=pr<nat*.985;SH.value=UPS.on?0:min(.5,max(0,1-pr/dp)*1.7);mUS.uniforms.k.value=clamp((1-pr/nat)*1.1,.12,.5);sizePost(cw*pr/nat,ch*pr/nat);const q2=$('bar').offsetHeight+30;for(const k of['info','sndp','wkp','qlp','now'])$(k).style.bottom=q2-(k==='now'?8:k==='info'?0:10)+'px';tipOff();$('joy').style.bottom=q2+(innerWidth<760?40:20)+'px'}
-try{new ResizeObserver(e=>{const b=e[0].devicePixelContentBoxSize?.[0];if(!b)return;const q=[b.inlineSize,b.blockSize];if(q[0]>0&&(!DPX||q[0]!==DPX[0]||q[1]!==DPX[1])){DPX=q;if((cEl.width!==q[0]||cEl.height!==q[1])&&!PARK.on)size()}}).observe(cEl,{box:'device-pixel-content-box'})}catch{}
-const PARK={on:false};addEventListener('resize',()=>{if(PARK.on)return;pr=NAT()*lvK(LV[QL.i]);size();QL.w=2});
+try{new ResizeObserver(e=>{const b=e[0].devicePixelContentBoxSize?.[0];if(!b)return;const q=[b.inlineSize,b.blockSize];if(q[0]>0&&(!DPX||q[0]!==DPX[0]||q[1]!==DPX[1])){DPX=q;if((cEl.width!==q[0]||cEl.height!==q[1])&&!PARK.on&&!nap_)size()}}).observe(cEl,{box:'device-pixel-content-box'})}catch{}
+let nap_=false;const PARK={on:false};addEventListener('resize',()=>{if(PARK.on||nap_)return;pr=NAT()*lvK(LV[QL.i]);size();QL.w=2});
 /* 试机器：真画几帧，等显卡画完再看表。取环绕俯瞰和岸边平视两处里慢的那个 */
 async function probe(views){if(QL.busy)return;QL.busy=true;const gl=renderer.getContext(),px=new Uint8Array(4),done=()=>{renderer.setRenderTarget(null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)},S={p:pos.clone(),yaw,pitch,mode,tgt:tgt.clone(),dist},t00=performance.now(),GOAL=12.5,rec=[];
  const one=()=>{const t=performance.now();U.time.value+=.016;RF.d=true;draw();done();return performance.now()-t},rest=()=>new Promise(r=>setTimeout(r,4));
@@ -3070,7 +3070,7 @@ async function warm(){const T0=performance.now(),cap=SAFE||MT===2?0:touch?12000:
 /* 腾出显存、再要回来（进出另一个场景时用） */
 function park(on){PARK.on=on;if(on){for(const t of[mainT,outT,rfT,aoT,aoB,rayT,rayB,volT,volB,...BL,...BU])t.setSize(4,4);rtA.setSize(64,64);rtB.setSize(64,64);renderer.setDrawingBufferSize(4,4,1)}else{rtA.setSize(SZA,SZA);rtB.setSize(SZB,SZB);shDirty=true;LIVE.on=false;pr=NAT()*lvK(LV[QL.i]);size();QL.w=3}}
 /* 切到别的 App 时先把画面用的显存还回去，免得在后台被系统关掉；回来马上重画 */
-let nap_=false;function nap(on){if(on===nap_||!OPENED||PARK.on||LOST||QL.busy)return;nap_=on;if(on){for(const t of[mainT,outT,rfT,aoT,aoB,rayT,rayB,volT,volB,...BL,...BU])t.setSize(4,4);rtA.setSize(64,64);rtB.setSize(64,64);GP.L=GP.L.filter(P=>{if(P.u>=GP.f-1)return true;P.g.dispose();P.c=null;GP.b-=P.b;return false})}else{rtA.setSize(SZA,SZA);rtB.setSize(SZB,SZB);shDirty=true;LIVE.on=false;size();draw();LIVE.on=true;QL.w=3}}
+function nap(on){if(on===nap_||LOST||on&&(!OPENED||PARK.on||QL.busy))return;nap_=on;if(on){for(const t of[mainT,outT,rfT,aoT,aoB,rayT,rayB,volT,volB,...BL,...BU])t.setSize(4,4);rtA.setSize(64,64);rtB.setSize(64,64);GP.L=GP.L.filter(P=>{if(P.u>=GP.f-1)return true;P.g.dispose();P.c=null;GP.b-=P.b;return false})}else{rtA.setSize(SZA,SZA);rtB.setSize(SZB,SZB);shDirty=true;LIVE.on=false;size();draw();LIVE.on=true;QL.w=3}}
 if(LOWM)document.addEventListener('visibilitychange',()=>nap(document.hidden));
 /* 显卡中断：换更省的档重新载入，两分钟内只试一次 */
 cEl.addEventListener('webglcontextlost',e=>{if(PARK.on||false)return;LOST=true;if(!OPENED){e.preventDefault();stop=true;$('msg').textContent='显卡中断了。点一下这里，用省电画质重新打开';$('load').style.cursor='pointer';$('load').onclick=()=>location.reload();return}e.preventDefault();stop=true;let ok=false;try{const k='xh-lost',t=+(sessionStorage.getItem(k)||0);ok=Date.now()-t>12e4&&window.top===window;sessionStorage.setItem(k,Date.now());localStorage.setItem(QS,JSON.stringify({g:GPU,i:min(LN,QL.i+2),n:LN,w:round(innerWidth*innerHeight*NAT()**2/1e5)}));if(QL.m==='hi')localStorage.setItem(QK,'auto')}catch{}hint(ok?'显卡刚才中断了，正在用更省的画质重新载入':'显卡中断了，请刷新页面');if(ok)setTimeout(()=>location.reload(),1400)});
@@ -3092,7 +3092,7 @@ function draw(){gpTick();renderer.info.reset();look();camera.updateMatrixWorld()
  roomVis(null);inLight();const rI=mode!=='orbit'&&ROOMS.find(r=>inRm(r,pos)),iq=rI&&rI.dr.every(d=>hypot(pos.x-d[0],pos.z-d[1])>5)?2.2:1;if(iq===1)reflect_(cm=>{setTer(cm,pos,1.8);setRock(cm,pos,2.4);setFig(cm,pos,2.2);setBld(cm,pos,2.6);setTrees(pos,'v',2.4);setBoul(pos,'v',2);sky.position.copy(cm.position)});
  roomVis(pos);setTer(camera,pos,iq*lq());setRock(camera,pos,iq*lq());setFig(camera,pos,iq*lq());setInF(pos);setBld(camera,pos,iq);setTrees(pos,'v',iq);setBoul(pos,'v',iq*lq());setCover();sky.position.copy(pos);renderPost();if(HD.on&&HD.show)HD.show();doTags();doMap();doAlt()}
 let last=0,stop=false;
-function loop(t){if(stop)return;requestAnimationFrame(loop);if(QL.busy){last=t;return}const raw=(t-last)/1000,dt=min(.05,raw);last=t;U.time.value+=dt;
+function loop(t){if(stop)return;requestAnimationFrame(loop);if(nap_){last=t;if(document.hidden)return;nap(false);if(nap_)return}if(QL.busy){last=t;return}const raw=(t-last)/1000,dt=min(.05,raw);last=t;U.time.value+=dt;
  if(anim?.cut){anim.t+=dt/anim.sec;const k=clamp(anim.t);fadeE.style.opacity=k<.42?k/.42:k<.6?1:(1-k)/.4;if(k>=.5&&!anim.sw){anim.sw=1;if(anim.lazy&&!lazyGo(anim)){}else{pos.copy(anim.p1);fromLook(anim.p1,anim.q1);if(anim.m==='orbit'){tgt.copy(anim.q1);dist=anim.p1.distanceTo(anim.q1)}mode=anim.m;adapt(1,true)}last=performance.now()}if(k>=1&&anim)endAnim()}
  else if(anim){anim.t+=dt/anim.sec;const k=clamp(anim.t),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;pos.lerpVectors(anim.p0,anim.p1,e);pos.y+=sin(e*PI)*anim.up;const m=topAt(pos.x,pos.z)+1;if(pos.y<m&&k>.02&&k<.98)pos.y=lerp(pos.y,m,min(1,min(k,1-k)*12));const q=anim.q0.clone().lerp(anim.q1,e);fromLook(pos,q);if(k>=1)endAnim()}
  else{if(WK.on){const u=(keys.KeyE?1:0)-(keys.KeyQ?1:0);if(u)eye=clamp(eye+u*dt*.9,.5,3);autoWalk(dt)}else move(dt);if(tourI>=0){tourT+=dt;yaw+=dt*(mode==='orbit'?.045:.012);if(tourT>7.5){tourT=0;tourI=(tourI+1)%VIEWS.length;const v=VIEWS[tourI];go(V(...v[1]),V(...v[2]),v[3],4.5);hint(v[0])}}}
