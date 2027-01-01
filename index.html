@@ -659,7 +659,7 @@ MeshoptDecoder.decodeGltfBufferAsync = (count, size, source, mode, filter) => {
 
 (async()=>{
 /* ───── 基础：数学、随机、噪声、贴图、数据解包 ───── */
-const VER='v2.4';
+const VER='v2.5';
 const $=i=>document.getElementById(i),T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),{sin,cos,PI,abs,min,max,hypot,floor,ceil,round,sqrt,exp,atan2,pow,sign,tan}=Math;
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const BT0=performance.now();let OPENED=false,LOST=false;
@@ -2050,7 +2050,7 @@ function setFarT(eye,q=1){ftUse++;const fq=RF.on?FQ.f*.45:FQ.f,fn=RF.on?0:FQ.n;f
 
 /* ───── 荷塘：近处一片片荷叶、荷花，远处水面上一层绿 ───── */
 await step(82,'正在种荷');
-const LTS=[[-1160,-955,46],[-1075,-955,44],[-1105,-890,30],[-1235,-940,30],[-1330,-985,26],[-1040,-700,24],[470,-1908,40],[420,-1932,34],[610,-1880,26],[-520,-1345,46],[-430,-1395,40],[1456,-982,26],[1512,-1034,22],[1470,-1050,16],[1052,-1720,26],[-150,250,30],[10,385,28],[-120,350,22],[-20,300,20],[-1235,-255,26],[-560,1190,16],[-470,1290,18],[905,820,22],[150,1290,14],[-1300,120,40],[-1010,420,40]];
+const LTS=[[-1160,-955,46],[-1075,-955,44],[-1105,-890,30],[-1235,-940,30],[-1330,-985,26],[-1040,-700,24],[470,-1908,40],[420,-1932,34],[610,-1880,26],[-520,-1345,46],[-430,-1395,40],[1456,-982,26],[1512,-1034,22],[1470,-1050,16],[1052,-1720,26],[-150,250,30],[10,385,28],[-120,350,22],[-20,300,20],[-1235,-255,26],[-584,1183,11],[-470,1290,18],[905,820,22],[150,1290,14],[-1300,120,40],[-1010,420,40]];
 {const w=LK.w,h=LK.h;for(const[x,z,r]of LTS)for(let j=max(0,floor((z-r-LK.z)/3));j<=min(h-1,(z+r-LK.z)/3);j++)for(let i=max(0,floor((x-r-LK.x)/3));i<=min(w-1,(x+r-LK.x)/3);i++){const X=LK.x+i*3,Z=LK.z+j*3,d=hypot(X-x,Z-z)/r;if(d>1||lkD(X,Z)>-1)continue;const v=ss(1,.55,d+(noise(X*.09,Z*.09)-.5)*.6);lkRG[(j*w+i)*2+1]=max(lkRG[(j*w+i)*2+1],v*255)}tLK.needsUpdate=true}
 const LTU={K:{value:0},hK:{value:1},fK:{value:0},dK:{value:0},cL:{value:new T.Color},cD:{value:new T.Color},cF:{value:new T.Color},uLC:{value:new T.Vector4(0,0,-1,0)},tLf:{value:null}};
 /* 荷叶贴图：四种叶子。叶脉从叶心放射、越往外越分叉；叶缘起伏、有裂口、虫咬和焦边。r 叶脉高低 g 色斑 b 枯褐 a 叶形 */
@@ -2406,6 +2406,61 @@ const wakeM=(()=>{const n=BOATS.length,g=new T.InstancedBufferGeometry();g.setAt
 const boatL=(()=>{const H=BOATS.filter(b=>!b.k),n=H.length*3,g=new T.BufferGeometry(),a=new T.BufferAttribute(new Float32Array(n*3),3).setUsage(T.DynamicDrawUsage);g.setAttribute('position',a);g.boundingSphere=new T.Sphere(V(),1e6);const m=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{k:U.lampK,h:{value:900}},vertexShader:'uniform float h,k;varying float a;void main(){vec4 m=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;float d=-m.z;gl_PointSize=clamp(h*7./d,2.5,15.);a=k*smoothstep(90.,260.,d)*smoothstep(7000.,4000.,d);}',fragmentShader:'varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.||a<.01)discard;float g=pow(1.-r,2.2);gl_FragColor=vec4(vec3(1.,.62,.26)*g*a*1.5,1.);}'}));m.frustumCulled=false;m.renderOrder=22;m.matrixAutoUpdate=false;scene.add(m);
 m.up_=()=>{m.visible=U.lampK.value>.05;if(!m.visible)return;m.material.uniforms.h.value=innerHeight*NAT();H.forEach((b,i)=>{const c=cos(b.p.ry)*b.sc,s=-sin(b.p.ry)*b.sc;[[6.3,2.6],[1,5.4],[-6,2.6]].forEach(([x,y],j)=>a.setXYZ(i*3+j,b.p.x+c*x,y*b.sc,b.p.z+s*x))});a.needsUpdate=true};return m})();
 
+/* ───── 花港观鱼：红鲤成群，聚在曲桥两边，慢慢转、忽然窜、浮上来吐一圈水纹 ───── */
+const FISH=(()=>{const SC=[[-561,1181,9,.34],[-537,1177,7.5,.22],[-572,1192,8,.12],[-541,1217,7,.11],[-620,1246,8,.08],[-540,1264,10,.08],[-629,1221,7,.05]],N=LT?(tab?320:180):860,A=new Float32Array(N*4),B=new Float32Array(N*4),S=[];
+ // 鱼身：吻在 x=.5，尾在 x=-.5；背、胸、腹鳍与叉尾另贴
+ const g=new T.InstancedBufferGeometry();{const p=[],n=[],u=[],ix=[],NS=LT?8:13,NR=LT?6:10,w=t=>.094*pow(sin(PI*min(1,pow(t,.60)*.955+.03)),.92)*(t>.62?lerp(1,.50,(t-.62)/.38):1)+.009,h=t=>.118*pow(sin(PI*min(1,pow(t,.64)*.92+.045)),.85)+.012;
+  for(let i=0;i<=NS;i++){const t=i/NS,x=.5-t*.80,W=i===0?.012:w(t),H=i===0?.012:h(t);for(let k=0;k<=NR;k++){const a=k/NR*2*PI,s=sin(a),c=cos(a);p.push(x,c*H*(c>0?1.05:.92),s*W);n.push(t<.12?.55:-.10,c/H*.12,s/W*.12);u.push(t,(c+1)/2);if(i<NS&&k<NR){const q=i*(NR+1)+k;ix.push(q,q+NR+1,q+1,q+1,q+NR+1,q+NR+2)}}}
+  const fin=(P,I,N_)=>{const b=p.length/3;P.forEach(([x,y,z,e])=>{p.push(x,y,z);n.push(...N_);u.push((.5-x)/.8,2+e)});for(const q of I)ix.push(b+q)};
+  for(const s of[1,-1]){fin([[.20,-.045,s*.085,0],[.13,-.055,s*.085,0],[.055,-.10,s*.25,1],[.12,-.085,s*.235,1]],[0,1,2,0,2,3],[0,1,0]);fin([[-.05,-.09,s*.05,0],[-.11,-.09,s*.045,0],[-.16,-.13,s*.135,1]],[0,1,2],[0,1,0]);
+   fin([[-.28,0,0,0],[-.36,s*.050,s*.034,.35],[-.47,s*.112,s*.088,.75],[-.60,s*.150,s*.125,1],[-.50,s*.050,s*.045,.9],[-.43,s*.006,s*.004,.7]],[0,1,2,0,2,4,2,3,4,0,4,5],[0,.8,s*.6])}
+  fin([[.10,.125,0,0],[.02,.215,.012,1],[-.12,.170,.018,1],[-.20,.095,0,0]],[0,1,2,0,2,3],[0,.4,1]);
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix)}
+ const iA=new T.InstancedBufferAttribute(A,4).setUsage(T.DynamicDrawUsage),iB=new T.InstancedBufferAttribute(B,4).setUsage(T.DynamicDrawUsage);g.setAttribute('iA',iA);g.setAttribute('iB',iB);
+ // 水面已经画好了，鱼再透过水面叠上去：沿视线把每个点投到水面上比远近，岸、桥、荷叶自然挡得住
+ const SEEN=`vec3 sf_(vec3 p){vec3 e=cameraPosition;float y=.014+(p.y+.9)*.022;return e.y>y+.05&&p.y<y?e+(p-e)*((e.y-y)/(e.y-p.y)):p;}`;
+ const m=new T.Mesh(g,mkM({side:DS,transparent:true,depthWrite:true,vs:`attribute vec4 iA,iB;varying vec3 vN;varying vec2 vU;varying vec3 vF;varying vec3 vO;${SEEN}
+void main(){vec3 p=position;float t=uv.x,k=smoothstep(.12,1.3,t),ph=iB.x-t*4.6,amp=.030+.085*iB.w,z=sin(ph)*amp*k*(1.+1.1*k),dz=cos(ph)*amp*k*5.;if(uv.y>1.9&&abs(p.z)>.1&&t<.7)p.y+=.02*sin(iB.x*.6+iB.z*9.);p.z+=z;vec3 n=normalize(normal);n.x+=dz*n.z*.35;
+ float s=iB.y,c=cos(iA.z),q=sin(iA.z);p*=s;p=vec3(p.x*c-p.z*q,p.y-iA.w,p.x*q+p.z*c);n=vec3(n.x*c-n.z*q,n.y,n.x*q+n.z*c);p.xz+=iA.xy;
+ // 水的折光：看着比实际浅，随波纹轻轻晃
+ p.y*=.76;p.xz+=vec2(sin(uTime*1.7+p.x*2.3+p.z*1.1),cos(uTime*1.4+p.z*2.1))*.012*uWind*min(1.,-p.y*4.);
+ vF=vec3(iB.z,-p.y,iB.w);vO=position;vN=n;vU=uv;vWP=sf_(p);gl_Position=projectionMatrix*viewMatrix*vec4(vWP,1.);}`,
+ fs:`varying vec3 vN;varying vec2 vU;varying vec3 vF;varying vec3 vO;void main(){float sd=vF.x,r1=fract(sd*7.31),r2=fract(sd*23.7),t=vU.x;bool fin=vU.y>1.9;float dp=max(vF.y,0.);
+ vec3 red=mix(vec3(.62,.045,.012),vec3(.80,.17,.022),r1*r1),al=red;float pt=texture2D(uNz,vec2(vO.x*.34+r1*5.,vO.z*.9+r2*3.)).r;
+ if(sd>.70&&sd<.87)al=mix(vec3(.88,.84,.76),vec3(.80,.10,.02),smoothstep(.47,.53,pt+.06*(r2-.5)));else if(sd>=.87&&sd<.94)al=mix(vec3(.86,.52,.085),vec3(.93,.70,.28),r1);else if(sd>=.94)al=mix(vec3(.055,.05,.045),vec3(.80,.24,.04),smoothstep(.52,.58,pt));
+ float e=vU.y-2.;if(fin)al=mix(al,mix(al,vec3(.95,.70,.50),.50),e)*(.84+.18*sin(vO.x*150.+vO.z*210.));else{vec2 sq=vec2(vO.x*64.,vU.y*15.);sq.y+=.5*mod(floor(sq.x),2.);vec2 sf=fract(sq)-vec2(1.,.5);float sc=smoothstep(.78,1.02,length(sf*vec2(1.,1.5)));al*=1.-.30*sc*smoothstep(5.,1.5,distance(vWP,cameraPosition))*smoothstep(.16,.26,t);al=mix(al,al*vec3(1.05,1.35,1.5)+.03,smoothstep(.62,.30,vU.y)*.6);al*=mix(1.05,.66,smoothstep(.62,1.,vU.y));al*=.86+.28*texture2D(uNz,vec2(vO.x*.9+r1*3.,vO.z*1.7+r2)).g;al=mix(al,al*.72,smoothstep(.14,.05,t)*.6);
+  float ey=length(vec2((t-.095)*.8,(vU.y-.60)*.10))-.010;al=mix(al,vec3(.02),smoothstep(.004,-.002,ey)*step(.02,abs(vO.z)));}
+ vec3 N=normalize(vN);vec3 V=cameraPosition-vWP;float L=length(V);V/=L;if(N.y<0.&&fin)N=-N;
+ float sh=sunSh(vec3(0.,1.,0.),1.);vec4 F4=envF(vec3(0.,1.,0.));float ca=uCaus*sh*.55*pow(texture2D(uNz,vWP.xz*.55+uTime*vec2(.021,.013)).r+texture2D(uNz,vWP.xz*.71-uTime*vec2(.015,.019)).r-.62,2.)*9.;
+ vec3 li=uSunC*sh*(.18+.72*max(dot(N,uSunD),0.))*(.80+ca)+mix(uAmbB,uAmbT,N.y*.5+.5)*mix(1.,.55,F4.a)+lampL(F4,vec3(0.,1.,0.));
+ vec3 c=al*li*.31831;vec3 H=normalize(V+uSunD);c+=uSunC*sh*pow(max(dot(N,H),0.),38.)*.05*(fin?0.:1.);
+ c=c*exp(-dp*vec3(1.9,1.25,2.0))+vec3(.010,.020,.012)*min(1.,dp*2.)*(dot(uSunC,vec3(.25))*sh+.3);float nv=clamp(V.y,0.,1.),F=.02+.98*pow(1.-nv,5.),gl=texture2D(uNz,vWP.xz*.27+uTime*vec2(.02,.03)).r;
+ float a=(1.-min(1.,F*(.7+.9*gl)))*exp(-dp*1.7)*(fin?mix(.92,.42,e):1.)*smoothstep(260.,150.,L);if(a<.02)discard;gl_FragColor=vec4(fogF(c),a);}`}));
+ m.frustumCulled=false;m.matrixAutoUpdate=false;m.renderOrder=21;m.name='fish';m.visible=false;scene.add(m);rfHide.push(m);
+ // 水纹
+ const RN=LT?16:40,rA=new Float32Array(RN*4).fill(-99),rg=new T.InstancedBufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute([-1,0,-1,1,0,-1,1,0,1,-1,0,1],3));rg.setIndex([0,2,1,0,3,2]);const iR=new T.InstancedBufferAttribute(rA,4).setUsage(T.DynamicDrawUsage);rg.setAttribute('iR',iR);rg.instanceCount=RN;
+ const rm=new T.Mesh(rg,mkM({side:DS,transparent:true,depthWrite:false,vs:`attribute vec4 iR;varying vec2 vU;varying float vT;void main(){float t=(uTime-iR.z)/2.6;vT=t;vU=position.xz;vWP=vec3(iR.x,.022,iR.y)+vec3(position.x,0.,position.z)*iR.w*(.25+.75*clamp(t,0.,1.));gl_Position=t<0.||t>1.?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(vWP,1.);}`,
+ fs:`varying vec2 vU;varying float vT;void main(){float d=length(vU);if(d>1.)discard;float w=cos((d-.82)*30.)*exp(-pow((d-.80)*7.5,2.)),s=dot(normalize(vU+1e-4),normalize(uSunD.xz+1e-4));vec3 V=normalize(cameraPosition-vWP);float a=w*(1.-vT)*(1.-vT)*.55;vec3 c=a>0.?mix(uHor,uTop,.35)*(1.+.5*s)+uSunC*.05*max(s,0.):vec3(.02,.035,.03);gl_FragColor=vec4(fogF(c),abs(a)*(a>0.?.75:.5));}`}));rm.frustumCulled=false;rm.matrixAutoUpdate=false;rm.renderOrder=22;rm.visible=false;scene.add(rm);rfHide.push(rm);
+ // 群落
+ let c0=0;SC.forEach((s,k)=>{const n=k===SC.length-1?N-c0:round(N*s[3]);S.push({x:s[0],z:s[1],X:s[0],Z:s[1],r:s[2],i:c0,n,a:k*2.1});c0+=n});
+ const D=(x,z)=>lkD(x,z),F=new Float32Array(N*6);// 速度、目标角、离群半径、随机相位、深度、窜游
+ for(const s of S)for(let q=0;q<s.n;q++){const i=s.i+q,a=hs(i,1,711)*6.283,r=sqrt(hs(i,2,711))*s.r*.9;let x=s.x+cos(a)*r,z=s.z+sin(a)*r;for(let t=0;t<14&&D(x,z)>-1.2;t++){x=lerp(x,s.x,.2);z=lerp(z,s.z,.2)}A[i*4]=x;A[i*4+1]=z;A[i*4+2]=hs(i,3,711)*6.283;F[i*6]=.18+.2*hs(i,4,711);F[i*6+2]=.06+.94*hs(i,5,711)**.8;F[i*6+3]=hs(i,6,711)*100;F[i*6+4]=.08+.50*hs(i,7,711)**1.2;A[i*4+3]=F[i*6+4];B[i*4]=hs(i,8,711)*6;B[i*4+1]=lerp(.30,.66,hs(i,9,711)**1.5);B[i*4+2]=hs(i,10,711);B[i*4+3]=.3}
+ let T_=0,ri=0,rt=0,on=false;const wr=a=>a-6.28318*round(a/6.28318);
+ const step=dt=>{T_+=dt;const cold=season===3?.45:1;
+  for(const s of S){s.a+=dt*.05;s.x=s.X+sin(s.a)*s.r*.42;s.z=s.Z+cos(s.a*1.37+1)*s.r*.34;
+   for(let i=s.i,e=s.i+s.n;i<e;i++){const o=i*4,f=i*6;let x=A[o],z=A[o+1],h=A[o+2],v=F[f];const ph=F[f+3],R_=F[f+2]*s.r,w=noise(T_*.12+ph,ph*.37)*12.566,tx=s.x+cos(w+ph)*R_,tz=s.z+sin(w+ph)*R_;let dx=tx-x,dz=tz-z,l=hypot(dx,dz);let k=min(1,l/2.5),g=atan2(dz,dx);let want=h+wr(g-h)*k;
+    // 彼此让开
+    for(let q=0;q<3;q++){const j=(s.i+((i-s.i)+1+((T_*7+q*37+ph)|0)%max(1,s.n-1))%s.n)*4,ax=x-A[j],az=z-A[j+1],d2=ax*ax+az*az;if(d2<.16&&d2>1e-6&&abs(A[j+3]-A[o+3])<.14){want=h+wr(atan2(az,ax)-h)*.6;break}}
+    // 离岸近了就转回深处
+    const ca=cos(h),sa=sin(h),p=D(x+ca*1.1,z+sa*1.1);if(p>-1.3){const gx=D(x+.8,z)-D(x-.8,z),gz=D(x,z+.8)-D(x,z-.8);want=atan2(-gz,-gx);v=max(v,.35)}
+    F[f+5]=max(0,F[f+5]-dt*1.1);if(hs(i,(T_*2)|0,713)<.0035*dt*60*.5)F[f+5]=1;
+    const turn=clamp(wr(want-h)*1.6,-1.5,1.5)*(1+F[f+5]);h+=turn*dt;const goal=(.13+.26*min(1,l/4)+F[f+5]*1.15)*cold*(.75+.5*B[o+1]);v+=(goal-v)*min(1,dt*2.2);F[f]=v;const nx=x+cos(h)*v*dt,nz=z+sin(h)*v*dt;if(D(nx,nz)<-.45){x=nx;z=nz}else h+=dt*2.5;
+    const dd=F[f+4]*(season===3?1.9:rain?1.3:1)+.10*sin(T_*.31+ph);A[o]=x;A[o+1]=z;A[o+2]=h;A[o+3]+=(max(.075+B[o+1]*.10,dd)-A[o+3])*min(1,dt*.7);B[o]-=dt*(2.2+v*13);B[o+3]=clamp(v*.9+abs(turn)*.18)}}};
+ const near=()=>{let d=1e9;for(const s of SC)d=min(d,hypot(s[0]-pos.x,pos.y*.8,s[1]-pos.z));return d};
+ const tick=dt=>{on=near()<(LT?150:230)&&pos.y>.05;m.visible=rm.visible=on;if(!on)return;step(min(dt,.06));g.instanceCount=N;iA.needsUpdate=iB.needsUpdate=true;
+  rt-=dt;if(rt<0&&season!==3){rt=.12+.5*Math.random();const s=S[Math.random()<.75?floor(Math.random()*2):floor(Math.random()*S.length)],i=s.i+floor(Math.random()*s.n),o=i*4;A[o+3]=.06+B[o+1]*.09;rA[ri*4]=A[o]+cos(A[o+2])*.5*B[o+1];rA[ri*4+1]=A[o+1]+sin(A[o+2])*.5*B[o+1];rA[ri*4+2]=U.time.value;rA[ri*4+3]=.35+.5*Math.random();ri=(ri+1)%RN;iR.needsUpdate=true}};
+ return{tick,step,near,A,N,warm(){for(let i=0;i<260;i++)step(.05)}}})();
+
 /* ───── 天空 ───── */
 const SKR=14000,sky=new T.Mesh(new T.SphereGeometry(SKR,40,24),new T.ShaderMaterial({uniforms:{...UN,uCT:U.ct,star:{value:0},cloud:{value:.5}},side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 d;varying vec3 vWP;void main(){d=position;vWP=position+cameraPosition;gl_Position=projectionMatrix*viewMatrix*vec4(vWP,1.);gl_Position.z=gl_Position.w*.9999999;}',
 fragmentShader:`precision highp sampler2D;uniform sampler2D uNz;varying vec3 d;varying vec3 vWP;uniform vec3 uTop,uHor,uSunD,uSunC,uGlow;uniform float uNight,star,uTime,cloud,uCT,uFlash;
@@ -2525,7 +2580,7 @@ P_('苏堤春晓','西湖十景',-787,-221,8,46,[-778,-228],'苏堤纵贯西湖�
 P_('曲院风荷','西湖十景',-1150,-940,5,70,[-1160,-985],'南宋时这里有官家酿酒的曲院，院外种荷，风过时酒香混着荷香。现在的公园在苏堤跨虹桥以西，水面上有曲桥，六七月荷花最盛。',{ds:1500,l:[-1140,2,-940]});
 P_('平湖秋月','西湖十景',-5,-1150,9,44,[12,-1168],'白堤西头，三面临水。清康熙三十八年（1699）建御书楼，楼前铺石为台，栏外就是外湖。秋夜月亮正对湖心，水面开阔。',{ds:1500});
 P_('断桥残雪','西湖十景',531,-1874,8,60,[572,-1928],'白堤东端的第一座桥，单孔石拱，现在的桥身是 1921 年改建的。冬天雪后，桥拱朝阳的一面先化，远看像断开一样，一说景名由此而来。白娘子与许仙的故事也发生在这里。',{c:[[580,8.5,-1820],[526,5,-1881]],ds:1600});
-P_('花港观鱼','西湖十景',-600,1240,5,75,[-566,1203],'苏堤南段以西。南宋内侍卢允升在花家山下建园养鱼，后来扩成大公园，有红鱼池、牡丹园和临湖的大草坪。',{ds:1500});
+P_('花港观鱼','西湖十景',-553,1184,4,60,[-548,1183],'苏堤南段以西。南宋内侍卢允升在花家山下建园养鱼，后来扩成大公园，有红鱼池、牡丹园和临湖的大草坪。曲桥两边红鲤成群。',{c:[[-566.5,5.2,1191.5],[-554,.3,1180]],ds:1500});
 P_('柳浪闻莺','西湖十景',872,96,7,60,[880,120],'西湖东南岸，南宋是御花园聚景园。沿湖种满垂柳，春天风起时像绿浪，树间有黄莺叫。',{c:[[777,5.4,137],[862,5.4,108]],ds:1400});
 P_('三潭印月','西湖十景',-152,532,4,46,[-55,462],'小瀛洲南面湖里的三座小石塔，高 2 米多，彼此相距 62 米。塔身是中空的圆球，开五个圆孔，夜里点灯，灯光从孔里映到水上，像许多个小月亮。一元纸币背面的图案就是这里。',{c:[[-126,3.6,484],[-156,1.4,530]],ds:1300,g:0});
 P_('双峰插云','西湖十景',-2249,-652,7,40,[-2240,-660],'南高峰和北高峰遥遥相对，云低的时候，两座峰尖从云里露出来。碑亭在洪春桥边。',{ds:900});
@@ -3551,11 +3606,11 @@ function loop(t){if(stop||LYO.on)return;requestAnimationFrame(loop);if(nap_){las
  if(anim?.cut){anim.t+=dt/anim.sec;const k=clamp(anim.t);fadeE.style.opacity=k<.42?k/.42:k<.6?1:(1-k)/.4;if(k>=.5&&!anim.sw){anim.sw=1;if(anim.lazy&&!lazyGo(anim)){}else{pos.copy(anim.p1);fromLook(anim.p1,anim.q1);if(anim.m==='orbit'){tgt.copy(anim.q1);dist=anim.p1.distanceTo(anim.q1)}mode=anim.m;adapt(1,true)}last=performance.now()}if(k>=1&&anim)endAnim()}
  else if(anim){anim.t+=dt/anim.sec;const k=clamp(anim.t),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;pos.lerpVectors(anim.p0,anim.p1,e);pos.y+=sin(e*PI)*anim.up;const m=topAt(pos.x,pos.z)+1;if(pos.y<m&&k>.02&&k<.98)pos.y=lerp(pos.y,m,min(1,min(k,1-k)*12));const q=anim.q0.clone().lerp(anim.q1,e);fromLook(pos,q);if(k>=1)endAnim()}
  else{if(RD.on);else if(WK.on){const u=(keys.KeyE?1:0)-(keys.KeyQ?1:0);if(u)eye=clamp(eye+u*dt*.9,.5,3);autoWalk(dt)}else move(dt);if(tourI>=0)tourTick(dt)}
- stepEnv(dt);tickBoats(dt);if(NPS.on)NPS.api?.step(dt);if(RD.on&&!anim)rideTick(dt);streamTick(dt);adapt(dt);GT.a();draw();GT.b();qTick(raw)}
-await step(97,'即将开湖');setLv(QL.m==='hi'?0:QL.m==='lo'?loLv():guessLv());size();pos.set(...v0[0]);tgt.set(...v0[1]);dist=pos.distanceTo(tgt);fromLook(pos,tgt);look();camera.fov=FOV;camera.updateProjectionMatrix();setMode('orbit',true);
+ stepEnv(dt);tickBoats(dt);FISH.tick(dt);if(NPS.on)NPS.api?.step(dt);if(RD.on&&!anim)rideTick(dt);streamTick(dt);adapt(dt);GT.a();draw();GT.b();qTick(raw)}
+FISH.warm();await step(97,'即将开湖');setLv(QL.m==='hi'?0:QL.m==='lo'?loLv():guessLv());size();pos.set(...v0[0]);tgt.set(...v0[1]);dist=pos.distanceTo(tgt);fromLook(pos,tgt);look();camera.fov=FOV;camera.updateProjectionMatrix();setMode('orbit',true);
 saveV();{const f=focus();winNow(f.x,f.z)}applyEnv(true);U.lampK.value=U.lampK.base;U.wind.value=U.wind.base;adapt(1,true);await step(95,'正在备好光影');await warm();await scrT();if(!SAFE&&!LOST&&QL.m==='auto'&&!/[?&]noprobe/.test(location.search)){await step(99,'正在试这台机器的快慢');await probe(PVW())}HD.slow=QL.m==='auto'&&QL.i>=(LT?3:4)+(HFO()?1:0);if(!/[?&]nohdr/.test(location.search))hdInit();draw();if(LOST)await new Promise(()=>{});OPENED=true;beat();MBP.length=0;LZB=new Uint8Array(0);if(LOWM){gpFlush();palMap(RHo);PK.trim([]);lkRG=null}try{localStorage.removeItem(BK)}catch{}$('ver').textContent='版本 '+VER;$('load').style.opacity=0;$('load').style.pointerEvents='none';setTimeout(()=>$('load')?.remove(),900);let seen1=1;try{seen1=localStorage.getItem('xh-guide')}catch{}if(!seen1)intro(true);hint(XBAD?'上次开着“平板高配”时中途断了，已换回普通画质':MT===2?'上次中途断了，这次改用省内存的画质；想要更细，点“画质”里的“清晰”':HINT.orbit+(VOL.mute?'':'，点一下画面就有声音'));
 // 测试接口
-const tst={halt:()=>stop=true,hs:()=>[...NTL.values()].flat().map(c=>[c.x,c.z,c.ry,c.s.ty,c.w,c.d,c.y]),st:()=>({mode,time,season,sky_,windy,eye,yaw,pitch,p:pos.toArray(),t:tgt.toArray(),dist,wk:{on:WK.on,i:WK.i,to:WK.to?.n,s:WK.s,L:WK.L,wait:WK.wait},ql:QL.i,pr,anim:!!anim}),shot(p,t,o={}){stop=true;anim=null;season=o.s??0;time=o.t||'day';sky_=o.k||'sun';windy=!!o.w;applyEnv(true);U.wind.value=U.wind.base;U.wt.value=33;U.dr.value=21;U.lampK.value=U.lampK.base;U.time.value=o.tt??20;if(o.g!==undefined)p=[p[0],(floorY(p[0],p[2])??hAt(p[0],p[2]))+o.g,p[2]];mode=o.m||'fly';pos.set(...p);fromLook(pos,V(...t));tgt.set(...t);dist=pos.distanceTo(tgt);camera.fov=o.f||FOV;camera.updateProjectionMatrix();{const f=focus();winNow(o.wx??f.x,o.wz??f.z)}cityTick(1e9);U.mY.value=misY();adapt(1,true);draw();const r=$('c').toDataURL('image/jpeg',.9);return[r,{tri:renderer.info.render.triangles,calls:renderer.info.render.calls}]},run(sec,dt=.05){stop=true;const o=[];let y0=pos.y;for(let t=0;t<sec;t+=dt){if(anim){if(anim.lazy&&!anim.p1&&!lazyGo(anim))continue;pos.copy(anim.p1);endAnim()}if(WK.on)autoWalk(dt);else move(dt);const q=gi(pos.x,pos.z);o.push([pos.x,pos.y-eye,pos.z,nbq(q),nyq(q)])}return o},WK,PL,ROUTES,startWalk,nextLeg,route,smoothA,stand,floorY,nbq,nyq,rgq,gi,WIN,winNow,CHM,keys,move,setMode,pick,walkTo,go,endA:()=>{if(anim)endAnim()},anim:()=>anim,TREES,BLD,U,renderer,scene,camera,QL,setLv,setQL,LV,LC,probe,qTick,QT,GT,park,GPU,draw,reset,VIEWS,MOOD,RHo,hAt,NX,NZ,X0,Z0,HD,AU:()=>AU,hearing,size,LAMPS,COLS,RD,BOATS,startRide,stopRide,openLY,closeLY,onTap,GND,LPT,PADS,lkD,topAt,setAll};
+const tst={halt:()=>stop=true,hs:()=>[...NTL.values()].flat().map(c=>[c.x,c.z,c.ry,c.s.ty,c.w,c.d,c.y]),st:()=>({mode,time,season,sky_,windy,eye,yaw,pitch,p:pos.toArray(),t:tgt.toArray(),dist,wk:{on:WK.on,i:WK.i,to:WK.to?.n,s:WK.s,L:WK.L,wait:WK.wait},ql:QL.i,pr,anim:!!anim}),shot(p,t,o={}){stop=true;anim=null;season=o.s??0;time=o.t||'day';sky_=o.k||'sun';windy=!!o.w;applyEnv(true);U.wind.value=U.wind.base;U.wt.value=33;U.dr.value=21;U.lampK.value=U.lampK.base;U.time.value=o.tt??20;if(o.g!==undefined)p=[p[0],(floorY(p[0],p[2])??hAt(p[0],p[2]))+o.g,p[2]];mode=o.m||'fly';pos.set(...p);fromLook(pos,V(...t));tgt.set(...t);dist=pos.distanceTo(tgt);camera.fov=o.f||FOV;camera.updateProjectionMatrix();{const f=focus();winNow(o.wx??f.x,o.wz??f.z)}cityTick(1e9);FISH.tick(.03);U.mY.value=misY();adapt(1,true);draw();const r=$('c').toDataURL('image/jpeg',.9);return[r,{tri:renderer.info.render.triangles,calls:renderer.info.render.calls}]},run(sec,dt=.05){stop=true;const o=[];let y0=pos.y;for(let t=0;t<sec;t+=dt){if(anim){if(anim.lazy&&!anim.p1&&!lazyGo(anim))continue;pos.copy(anim.p1);endAnim()}if(WK.on)autoWalk(dt);else move(dt);const q=gi(pos.x,pos.z);o.push([pos.x,pos.y-eye,pos.z,nbq(q),nyq(q)])}return o},WK,PL,ROUTES,startWalk,nextLeg,route,smoothA,stand,floorY,nbq,nyq,rgq,gi,WIN,winNow,CHM,keys,move,setMode,pick,walkTo,go,endA:()=>{if(anim)endAnim()},anim:()=>anim,TREES,BLD,U,renderer,scene,camera,QL,setLv,setQL,LV,LC,probe,qTick,QT,GT,park,GPU,draw,reset,VIEWS,MOOD,RHo,hAt,NX,NZ,X0,Z0,HD,AU:()=>AU,hearing,size,LAMPS,COLS,RD,BOATS,startRide,stopRide,openLY,closeLY,onTap,GND,LPT,PADS,lkD,topAt,setAll};
 window.__lyf=tst;window.ready=1;
 requestAnimationFrame(t=>{last=t;LIVE.on=true;loop(t)});
 
