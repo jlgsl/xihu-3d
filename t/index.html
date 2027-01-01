@@ -941,19 +941,19 @@ const G_EARTH=`uniform sampler2D tLit,tRock;uniform vec3 uLitA,uLitB,uGrsA,uGrsB
 vec3 rockC(vec3 N,vec3 P,float ao,float ty,out vec3 No,out float mossO){vec3 w=pow(abs(N),vec3(5.));w/=w.x+w.y+w.z;float s1=.34,s2=1.55;
  vec4 a=texture2D(tRock,P.zy*s1)*w.x+texture2D(tRock,P.xz*s1)*w.y+texture2D(tRock,P.xy*s1)*w.z;vec4 b=texture2D(tRock,P.zy*s2+.3)*w.x+texture2D(tRock,P.xz*s2+.6)*w.y+texture2D(tRock,P.xy*s2+.1)*w.z;
  float Lf=1./(1.+length(P-cameraPosition)*.035);vec2 ga=(a.yz-.5)*1.75,gb=(b.yz-.5)*1.8*Lf;vec2 g=ga+gb;
- vec3 n=N+vec3(0.,g.y,g.x)*w.x+vec3(g.x,0.,g.y)*w.y+vec3(g.x,g.y,0.)*w.z;No=normalize(n);vec4 pr=ph(8,P.zy*.42)*w.x+ph(8,P.xz*.42)*w.y+ph(8,P.xy*.42)*w.z,pm=ph(9,P.zy*.55)*w.x+ph(9,P.xz*.55)*w.y+ph(9,P.xy*.55)*w.z;
+ vec3 n=N+vec3(0.,g.y,g.x)*w.x+vec3(g.x,0.,g.y)*w.y+vec3(g.x,g.y,0.)*w.z;No=normalize(n);vec4 pr=ph(8,P.zy*.42)*w.x+ph(8,P.xz*.42)*w.y+ph(8,P.xy*.42)*w.z;
  float m1=texture2D(uNz,P.xz*.021+P.y*.013).r,m2=texture2D(uNz,vec2(P.x+P.z,P.y*.6)*.063).r;
  float cav=a.x*.58+b.x*.42;vec3 c=mix(vec3(.205,.195,.172),vec3(.50,.482,.438),smoothstep(.18,.80,cav))*mix(.62,1.12,smoothstep(.22,.62,cav));{float dk=texture2D(uNz,vec2(P.x+P.z*.7,P.y*.8-P.z*.3)*.034+.4).r,li=texture2D(uNz,vec2(P.x*.8-P.z,P.y)*.11+.7).g;c*=mix(1.12,.56,smoothstep(.45,.64,dk+N.y*.12));c=mix(c,vec3(.56,.548,.50)*(.7+.5*b.x),smoothstep(.60,.74,li)*.42*step(-.2,N.y));}c=mix(c,c*vec3(1.10,1.0,.84),smoothstep(.45,.7,m1)*.6);
  c*=mix(vec3(1.),phC(pr,.8),.85);float cvR=smoothstep(1.,3.,covY()-P.y);
  // 水渍：沿竖向拉长
  float st=texture2D(uNz,vec2((P.x*.8+P.z*.6)*.23+m1*.2,P.y*.021)).r*.6+texture2D(uNz,vec2((P.x*.8+P.z*.6)*.71,P.y*.05)).g*.4;float vt=(1.-smoothstep(.35,.8,N.y))*smoothstep(-.75,-.1,N.y)*(1.-.5*cvR);c*=mix(1.,.42,smoothstep(.52,.68,st)*vt*.85);c=mix(c,c*vec3(1.35,1.32,1.22),smoothstep(.40,.30,st)*vt*.45);
  
- vec2 mu=N.y>.6?P.xz:abs(N.x)>abs(N.z)?P.zy:P.xy;float f1=texture2D(uNz,mu*1.9).g,f2=texture2D(uNz,mu*7.3).g,nf=1./(1.+length(P-cameraPosition)*.06);
+ vec2 mu=N.y>.6?P.xz:abs(N.x)>abs(N.z)?P.zy:P.xy;vec4 pm=ph(9,mu*.55);float f1=texture2D(uNz,mu*1.9).g,f2=texture2D(uNz,mu*7.3).g,nf=1./(1.+length(P-cameraPosition)*.06);
  float ms=smoothstep(.52,.76,a.w*.46+m2*.36+N.y*.27+(.7-ao)*.20*(1.-cvR)-.05+((f1-.5)*.42+(f2-.5)*.30*nf)+(b.x-.5)*.16)*(1.-.88*cvR);mossO=ms;vec3 mc=mix(uMossC,vec3(.24,.225,.13),smoothstep(.42,.66,f1*.6+m1*.4)*.55)*(.34+.62*b.x+.50*f2*nf+.18*f1);No=normalize(No+vec3(f2-.5,0.,f1-.5)*.55*ms*nf);c=mix(c,mc*phC(pm,.7),ms*.84);return c;}
 vec3 groundC(vec3 N,vec3 P,float pd,float sd,float gd,out vec3 No,out float hO){float n1=texture2D(uNz,P.xz*.011).r,n2=texture2D(uNz,P.xz*.063+.3).r,n3=texture2D(uNz,P.xz*.31).g;
  float dL=smoothstep(8.,45.,length(P-cameraPosition));bool fr=dL>.998||uRF>.5;vec4 l1=fr?uLM:texture2D(tLit,P.xz*.42);vec2 q=mat2(.8,.6,-.6,.8)*P.xz;vec4 l2=texture2D(tLit,q*.173+.37);vec4 l=mix(l1,l2,.35+.45*dL);
  float lk=smoothstep(.62-uLitK*.75,.95-uLitK*.6,n2*.55+n1*.35+l.z*.32);
- vec4 pG=phU(0,P.xz*.38),pW=phU(1,P.xz*.27),pL=phU(2,P.xz*.52);vec3 so=uSoil*(.55+.55*n3+.3*n1)*phC(pW,.5);vec3 lt=mix(uLitA,uLitB,smoothstep(.2,.8,l1.y))*(.30+.42*l.x)*phC(pL,.55)*1.25;
+ vec4 pG=phU(0,P.xz*.38),pW=ph(1,P.xz*.27),pL=ph(2,q*.52);vec3 so=uSoil*(.55+.55*n3+.3*n1)*phC(pW,.5);vec3 lt=mix(uLitA,uLitB,smoothstep(.2,.8,l1.y))*(.30+.42*l.x)*phC(pL,.55)*1.25;
  vec3 c=mix(so,lt,lk);float gdn=smoothstep(.12,.28,gd)*(1.-smoothstep(.45,.7,gd));float gr=smoothstep(.46,.66,n1*.62+n3*.30+gdn*.26-.02*N.y)*smoothstep(.55,.9,N.y)*(1.-lk*.55*(1.-gdn*.7));float wrn=smoothstep(.50,.70,n2*.62+texture2D(uNz,P.xz*.19+.6).r*.38);vec3 gc=mix(uGrsA,uGrsB,clamp(n2*.9+n3*.35-.1,0.,1.))*(.40+.34*n1)*(.72+.62*texture2D(uNz,P.xz*.73).r)*phC(pG,.75);gc=mix(vec3(dot(gc,vec3(.3,.6,.1))),gc,.84);gc=mix(gc,mix(gc,uSoil*1.25,.45)*phC(pW,.9)*1.05,wrn*.75);c=mix(c,gc,gr*.8);
  float ms=smoothstep(.55,.75,texture2D(uNz,P.xz*.047+.7).r*.7+n3*.35)*.7;c=mix(c,uMossC*(.4+.8*l1.x),ms*(1.-lk*.7));
  float jn=max(smoothstep(.10,.0,pd),smoothstep(.75,.95,gd));{vec3 jc=mix(vec3(.105,.092,.072)*(.7+.7*n3),uMossC*(.35+.6*n3),smoothstep(.42,.62,n2*.6+n3*.4));c=mix(c,jc,jn);lk*=1.-jn;float wn_=smoothstep(1.1,.1,pd)*(1.-jn);c=mix(c,uSoil*(.6+.5*n3),wn_*.45);}
