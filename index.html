@@ -659,7 +659,7 @@ MeshoptDecoder.decodeGltfBufferAsync = (count, size, source, mode, filter) => {
 
 (async()=>{
 /* ───── 基础：数学、随机、噪声、贴图、数据解包 ───── */
-const VER='v2.3';
+const VER='v2.4';
 const $=i=>document.getElementById(i),T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),{sin,cos,PI,abs,min,max,hypot,floor,ceil,round,sqrt,exp,atan2,pow,sign,tan}=Math;
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const BT0=performance.now();let OPENED=false,LOST=false;
@@ -1525,7 +1525,7 @@ const rfRect=(x,z,ry,w,d,y)=>{const c=cos(ry),s=sin(ry),R=hypot(w,d)/2+1;for(let
 const WQ=['#7f847f','#898c88','#767c7b','#8c8a82'],WR=['#8f6656','#9a7060','#835a4c','#a27d6c'],WP=['#c0b7a2','#b7b1a1','#cbc4b0','#aca99c','#bdb094','#b8b6aa'],WW=['#dddbd1','#e4e1d8','#d3d0c4','#dad3c2'],WM=['#d9d3c6','#cfc4b2','#d8c9b4','#c9c2b6','#e2ddd2','#c8b5a0','#cdbfb0','#d5cfc9'],RG=['#555b5c','#4d5354','#5f625e','#585a55'],RR=['#85564a','#764c42','#8f6252'],FC=['#5e2e24','#2f4a3c','#e4e0d4','#4a3326','#7a3a24','#39424a'];
 const pk1=(a,v)=>a[min(a.length-1,floor(v*a.length))],wpk=(L,v)=>{let s=0;for(const q of L)s+=q[1];v*=s;for(const q of L)if((v-=q[1])<=0)return q[0];return L[0][0]};
 // 有名有姓的老房子：按资料给样式（位置来自底图）
-const NB=[[-238,-1572,14,{ty:'hm',nf:5}],[-269,-1570,12,{ty:'vr',nf:3,ver:1}],[-329,-1554,8,{ty:'qs'}],[-317,-1526,8,{ty:'qs'}],[-223,-1643,8,{ty:'vp',nf:2}],[178,-1934,10,{ty:'vq',nf:2,ver:1}],[125,-1905,10,{ty:'vr',nf:2}],[30,-1820,10,{ty:'vq',nf:2}],[99,-1857,10,{ty:'vp',nf:2}],[-70,-1745,12,{ty:'gy'}],[-24,-1761,10,{ty:'vq',nf:2}],[-130,-1696,10,{ty:'vr',nf:2,ver:1}],[-117,-1680,10,{ty:'jn',nf:2,mt:1}],[-476,-1596,10,{ty:'vq',nf:2}],[-438,-937,12,{ty:'vr',nf:2,ver:1}],[-665,-981,10,{ty:'jn',nf:2}],[-921,-1193,30,{ty:'ht',nf:6}],[1267,-1939,24,{ty:'ht',nf:7}],[1361,-1627,24,{ty:'ht',nf:7}],[1308,-763,22,{ty:'ht',nf:6}]];
+const NB=[[862,88,8,{ty:'gd',nf:1}],[873.5,66.5,8,{ty:'gd',nf:1}],[-453,-986.5,8,{ty:'jn',nf:1,mt:0}],[-238,-1572,14,{ty:'hm',nf:5}],[-269,-1570,12,{ty:'vr',nf:3,ver:1}],[-329,-1554,8,{ty:'qs'}],[-317,-1526,8,{ty:'qs'}],[-223,-1643,8,{ty:'vp',nf:2}],[178,-1934,10,{ty:'vq',nf:2,ver:1}],[125,-1905,10,{ty:'vr',nf:2}],[30,-1820,10,{ty:'vq',nf:2}],[99,-1857,10,{ty:'vp',nf:2}],[-70,-1745,12,{ty:'gy'}],[-24,-1761,10,{ty:'vq',nf:2}],[-130,-1696,10,{ty:'vr',nf:2,ver:1}],[-117,-1680,10,{ty:'jn',nf:2,mt:1}],[-476,-1596,10,{ty:'vq',nf:2}],[-438,-937,12,{ty:'vr',nf:2,ver:1}],[-665,-981,10,{ty:'jn',nf:2}],[-921,-1193,30,{ty:'ht',nf:6}],[1267,-1939,24,{ty:'ht',nf:7}],[1361,-1627,24,{ty:'ht',nf:7}],[1308,-763,22,{ty:'ht',nf:6}]];
 const CY=[];// 全部房子
 /* 体量：矩形底盘里怎样分主楼、厢房、天井 */
 const plan=(w,d,r,k)=>{const A=w*d,L=[{x:0,z:0,w,d,m:1}];if(A<95||d<6.8||w<9)return L;const v=r();
@@ -1661,7 +1661,8 @@ function tower(b,x,z,ry,w,d,y,h,o={}){const{wc='#c9c6bf',sd=0,st=4,yb=4,cap=1,gl
  if(cap&&w>12&&d>10){b.mat(1,wc,.9,[0,255,0]);b.box((hs(sd,1)-.5)*w*.3,h,(hs(sd,2)-.5)*d*.3,min(w*.4,14),3.2,min(d*.4,10),55);if(h>50)b.box((hs(sd,1)-.5)*w*.3,h+3.2,(hs(sd,2)-.5)*d*.3,min(w*.22,8),2.6,min(d*.24,6),55)}b.pop();rfRect(x,z,ry,w,d,y+h)}
 /* 远处用的材质：走近处已换成细模的地块，这里的简模就收起来 */
 const NTN=256,nTex=(()=>{const t=new T.DataTexture(new Uint8Array(NTN*NTN),NTN,NTN,T.RedFormat,T.UnsignedByteType);t.needsUpdate=true;return t})(),cityM=mkM({vs:archVS,fs:archFS,uni:{...archM.uniforms,tNM:{value:nTex}},def:{CITY:1},side:DS,dside:DS});
-const AUTO=[],GDH=new Set,gdk=(x,z)=>floor(x/12)*4096+floor(z/12),NTL=new Map,tlO=v=>floor(Math.fround(v+8192)/64);
+// 玉皇山顶福星观：底图里没有房子，正殿、前殿、两厢的排法是自己定的
+const AUTO=[[-133,3009,0,18,11],[-133,3031,0,13,8],[-150,3021,PI/2,13,6.5],[-116,3021,-PI/2,13,6.5]].map(([x,z,ry,w,d],i)=>({x,z,ry,w,d,y:min(hAt(x,z),hAt(x+w*.4*cos(ry),z-w*.4*sin(ry)),hAt(x-w*.4*cos(ry),z+w*.4*sin(ry)),hAt(x+d*.4*sin(ry),z+d*.4*cos(ry)),hAt(x-d*.4*sin(ry),z-d*.4*cos(ry)))+.1,st:'y',f:1,i:90001+i})),GDH=new Set,gdk=(x,z)=>floor(x/12)*4096+floor(z/12),NTL=new Map,tlO=v=>floor(Math.fround(v+8192)/64);
 {const G=new Map,cell=(x,z)=>{const k=floor(x/480)*1000+floor(z/480);let q=G.get(k);if(!q)G.set(k,q=new MB(8000));return q};
  const PA=WM,GL=['#8f9ba0','#a3aba8','#838c90','#9a9c94','#8a978f','#a8a296'],put=(b,c)=>{const n0=b.n;bldB(b,c,1);const tx=tlO(c.x),tz=tlO(c.z);for(let i=n0;i<b.n;i++){const ox=tlO(b.P[i*3])-tx,oz=tlO(b.P[i*3+2])-tz;b.N[i*4+3]=abs(ox)>1||abs(oz)>1?0:1+(1-ox)*3+(1-oz)}const k=tz*NTN+tx;let L=NTL.get(k);if(!L)NTL.set(k,L=[]);L.push(c)};
  BDS.forEach((q,i)=>{const{x,z}=q;let ry=-q.a,w=q.w,d=q.d;if(d>w){const t=w;w=d;d=t;ry+=PI/2}if(isTk(x,z))return;if(rectRoad(x,z,ry,w,d)){let k=0;for(const e of[.86,.72,.58,.45])if(!rectRoad(x,z,ry,w*e,d*e)){k=e;break}if(!k)return;w*=k;d*=k;if(w*d<22)return}if(lkD(x,z)<-3&&w*d>60)return;const A=w*d,Zn=zonOf(x,z);const y=min(hAt(x,z),hAt(x+w*.4*cos(ry),z-w*.4*sin(ry)),hAt(x-w*.4*cos(ry),z+w*.4*sin(ry)),hAt(x+d*.4*sin(ry),z+d*.4*cos(ry)),hAt(x-d*.4*sin(ry),z-d*.4*cos(ry)))+.1,sd=i%251,r1=hs(i,1,900),r2=hs(i,2,900);
@@ -1773,7 +1774,7 @@ function paif(h,F,t,o={}){const b=h.b,lo=h.lo,X=[-4.3,-1.75,1.75,4.3],st=o.st||'
 NOT.push([-1348,-147.5,6.5]);const paifAt=(n,x,z,ry,t,o)=>{NOT.push([x,z,6.5]);hall(n,x,z,ry,h=>{const e=[[-4.3,0],[4.3,0],[0,0]].map(q=>h.w(...q)).map(q=>hAt(...q));paif(h,(o&&o.y)??(max(...e)+.05),t,o)},{d:110})};
 paifAt('碧血丹心坊',-1045.5,-1115,-.10,'碧血丹心');paifAt('净宇江天坊',-1432,5089,0,'淨宇江天',{y:31.2});paifAt('湖心亭坊',-179.6,-484,-.2,'湖心亭',{st:'rk'});
 /* 西湖天下景：中山公园里的单檐方亭，白底黑字匾联 */
-{const X=-452,Z=-1007,y=gy(X,Z)+.75;NOT.push([X,Z,8]);hall('西湖天下景',X,Z,.12,(h,lo)=>{const b=h.b;b.mat(2,K.stone,1,[50,40,0]);b.box(0,y-2.4,0,8.6,2.4,7.6,63,.03);if(!lo)h.flr(-4.3,-3.8,4.3,3.8,y);const g=gy(X,Z+5),n=max(2,round((y-g)/.17));h.steps(0,3.8+n*.33,0,4.4,g,y,n,.33,{cheek:1});if(!lo){const p=h.w(0,3.8+n*.33);RAMPS.push({x:p[0],z:p[1],ry:h.R,w:4.4,y0:g,y1:y,n,dp:.33})}const W=3.1,D=2.6,co=[];for(const a of[-W,W])for(const e of[-D,D])co.push([a,e]);pav(h,0,0,0,y,{loc:1,W,D,ch:3.5,cols:co,mk:1,c:'#6a2018',cr:.16,seat:[[[W,-D],[W,D]],[[-W,-D],[-W,D]]]});b.at(0,0,0);h.roof({A:4.5,B:4.0,run:4.0,q1:2.0,y:y+3.4,rise:2.7,s:.56,Lc:2.4,Lh:1.0,Lo:.5,ov:1.3,sp:.25,rr:.07,hr:.6,orb:0,tip:1.1,Q:2.0,pav:1});b.pop();h.plq('西湖天下景',0,y+2.68,D+.2,0,2.5,.72,'wh',.1);h.lian('tx1',0,D,0,W,y+.35,2.5,{cr:.16,w:.30});h.lamp(0,y+3,0,.7,8)},{d:70});rfRect(X,Z,.12,9,8,y+3.4)}
+{const X=-452,Z=-1007,y=gy(X,Z)+.75;NOT.push([X,Z,8],[-440,-995.5,9.5]);hall('西湖天下景',X,Z,.12,(h,lo)=>{const b=h.b;b.mat(2,K.stone,1,[50,40,0]);b.box(0,y-2.4,0,8.6,2.4,7.6,63,.03);if(!lo)h.flr(-4.3,-3.8,4.3,3.8,y);const g=gy(X,Z+5),n=max(2,round((y-g)/.17));h.steps(0,3.8+n*.33,0,4.4,g,y,n,.33,{cheek:1});if(!lo){const p=h.w(0,3.8+n*.33);RAMPS.push({x:p[0],z:p[1],ry:h.R,w:4.4,y0:g,y1:y,n,dp:.33})}const W=3.1,D=2.6,co=[];for(const a of[-W,W])for(const e of[-D,D])co.push([a,e]);pav(h,0,0,0,y,{loc:1,W,D,ch:3.5,cols:co,mk:1,c:'#6a2018',cr:.16,seat:[[[W,-D],[W,D]],[[-W,-D],[-W,D]]]});b.at(0,0,0);h.roof({A:4.5,B:4.0,run:4.0,q1:2.0,y:y+3.4,rise:2.7,s:.56,Lc:2.4,Lh:1.0,Lo:.5,ov:1.3,sp:.25,rr:.07,hr:.6,orb:0,tip:1.1,Q:2.0,pav:1});b.pop();h.plq('西湖天下景',0,y+2.68,D+.2,0,2.5,.72,'wh',.1);h.lian('tx1',0,D,0,W,y+.35,2.5,{cr:.16,w:.30});h.lamp(0,y+3,0,.7,8)},{d:70});rfRect(X,Z,.12,9,8,y+3.4)}
 /* 孤山石壁：园路尽头，红字“孤山” */
 hall('孤山石壁',-478,-1018.4,0,(h,lo)=>{const b=h.b,g=gy(-478,-1016);b.mat(10,'#8c8a7e',1,[90,0,0]);b.box(0,g-1.5,-1.2,15,5.4,2.4,63,.06);b.mat(2,'#a8a498',1,[40,60,0]);b.box(0,g+3.9,-1.2,15.3,.22,2.7,63,.03);b.mat(2,'#a5a196',1,[10,0,0]);b.box(0,g+.75,.02,6.4,2.7,.1,63,.02);h.plq('孤山',0,g+2.1,.085,0,5.0,2.2,'rk',0);h.sol(-7.5,-1.2,7.5,-1.2,2.4)},{d:90});NOT.push([-478,-1018,9]);
 /* 虫二碑：湖心亭岛上 */
@@ -1984,7 +1985,9 @@ const kindX=(x,z,i,j,F)=>{const a=noise(x*.021+3,z*.021+9),b=noise(x*.034+31,z*.
  if(F<.62){if(b>.66)return'ced';if(h<.34)return'cam';if(h<.44)return'pla';if(h<.52)return'liq';if(h<.60)return'gin';if(h<.74)return'osm';if(h<.86)return'map';if(h<.93)return'wil';return'oak'}
  if(b>.72&&y<90)return'bam';if(h<.20)return a>.45?'liq':'cam';if(h<(y>120?.34:.50))return'cam';if(h<.57)return'ced';if(h<.66&&a>.5)return'liq';if(h<.70)return'gin';return'oak'};
 const REACH=LT?150:300;
-function growCh(c,ph){if(c.ph>=ph)return;const I=(c.k%4096-2048)*6,J=(floor(c.k/4096)-2048)*6;for(let p=c.ph+1;p<=ph;p++){for(let b=0;b<6;b++)for(let a=0;a<6;a++){const i=I+a,j=J+b,co=!(i&1)&&!(j&1);if(co!==(p===1))continue;const x=(i+.5+(hs(i,j,61)-.5)*.9)*CEL,z=(j+.5+(hs(i,j,62)-.5)*.9)*CEL;if(!inB(x,z,4))continue;const F=cov8(0,x,z),d=lkD(x,z);if(d<1||cov8(1,x,z)>.45)continue;const gd=GDH.has(gdk(x,z)),dn=d<7.2?.95:F>.62?1:max(F*1.25,gd?.40:0);if(hs(i,j,63)>dn||slopeAt(x,z,2)>1.35)continue;const k=kindX(x,z,i,j,F),g=k==='pch'||k==='osm'?4.2:k==='wil'?6.2:5.6;if(!plant(k,x,z,{co,gap:g})&&co)plant(k==='wil'||k==='cam'||k==='pla'?'pch':'osm',x,z,{co,gap:4})}
+/* 柳浪闻莺：沿湖一排垂柳夹几株桃，里面是疏朗的草坪，只在东边靠路处留些大树；从湖上看碑亭的那一线不种 */
+const wilP=(x,z)=>x>765&&x<905&&z>-60&&z<250,wilK=(x,z,i,j)=>{const d=lkD(x,z),h=hs(i,j,17),q=hs(i,j,63);if(d<1||d>82)return 0;{const ax=768,az=133,bx=878,bz=105,L=hypot(bx-ax,bz-az),t=((x-ax)*(bx-ax)+(z-az)*(bz-az))/L,o=abs((x-ax)*(bz-az)-(z-az)*(bx-ax))/L;if(t>0&&t<L+4&&o<6.5+t*.045)return 0}if(d<12)return q<.9?(h<.84?'wil':'pch'):0;if(d<48)return q<.25?(h<.84?'wil':h<.96?'pch':'osm'):0;return q<.34?(h<.45?'wil':h<.72?'cam':'osm'):0};
+function growCh(c,ph){if(c.ph>=ph)return;const I=(c.k%4096-2048)*6,J=(floor(c.k/4096)-2048)*6;for(let p=c.ph+1;p<=ph;p++){for(let b=0;b<6;b++)for(let a=0;a<6;a++){const i=I+a,j=J+b,co=!(i&1)&&!(j&1);if(co!==(p===1))continue;const x=(i+.5+(hs(i,j,61)-.5)*.9)*CEL,z=(j+.5+(hs(i,j,62)-.5)*.9)*CEL;if(!inB(x,z,4))continue;if(wilP(x,z)){const k=wilK(x,z,i,j);if(k!==0||lkD(x,z)<82){if(k)plant(k,x,z,{co,gap:k==='wil'?7.4:5.6});continue}}const F=cov8(0,x,z),d=lkD(x,z);if(d<1||cov8(1,x,z)>.45)continue;const gd=GDH.has(gdk(x,z)),dn=d<7.2?.95:F>.62?1:max(F*1.25,gd?.40:0);if(hs(i,j,63)>dn||slopeAt(x,z,2)>1.35)continue;const k=kindX(x,z,i,j,F),g=k==='pch'||k==='osm'?4.2:k==='wil'?6.2:5.6;if(!plant(k,x,z,{co,gap:g})&&co)plant(k==='wil'||k==='cam'||k==='pla'?'pch':'osm',x,z,{co,gap:4})}
   if(p===2){const n=LT?5:11;for(let t=0;t<n;t++){const x=c.cx+(hs(t,c.k,71)-.5)*CHS,z=c.cz+(hs(t,c.k,72)-.5)*CHS;if(!inB(x,z,4)||cov8(2,x,z)>.6)continue;const F=cov8(0,x,z);if(hs(t,c.k,73)>max(ss(5,.6,pathD(x,z))*.9,F>.6?.10:.05))continue;plant(hs(t,c.k,74)<.2?'aza':'shr',x,z,{s:.6+hs(t,c.k,75)*.8,co:false})}}}
  c.ph=ph}
 /* 实例缓冲：每帧按视野与远近重排 */
@@ -2521,9 +2524,9 @@ const PL=[];const P_=(n,a,x,z,h,v,s,t,o={})=>{const g=o.g??max(1,hAt(x,z));PL.pu
 P_('苏堤春晓','西湖十景',-787,-221,8,46,[-778,-228],'苏堤纵贯西湖南北，长近三公里。北宋元祐五年（1090）苏轼疏浚西湖，用挖出的淤泥葑草筑成，堤上有映波、锁澜、望山、压堤、东浦、跨虹六座石拱桥。春天一株杨柳一株桃，清晨最好看。',{c:[[-752,13,-262],[-792,3,-214]],ds:1600});
 P_('曲院风荷','西湖十景',-1150,-940,5,70,[-1160,-985],'南宋时这里有官家酿酒的曲院，院外种荷，风过时酒香混着荷香。现在的公园在苏堤跨虹桥以西，水面上有曲桥，六七月荷花最盛。',{ds:1500,l:[-1140,2,-940]});
 P_('平湖秋月','西湖十景',-5,-1150,9,44,[12,-1168],'白堤西头，三面临水。清康熙三十八年（1699）建御书楼，楼前铺石为台，栏外就是外湖。秋夜月亮正对湖心，水面开阔。',{ds:1500});
-P_('断桥残雪','西湖十景',531,-1874,8,60,[572,-1928],'白堤东端的第一座桥，单孔石拱，现在的桥身是 1921 年改建的。冬天雪后，桥拱朝阳的一面先化，远看像断开一样，一说景名由此而来。白娘子与许仙的故事也发生在这里。',{c:[[634,15,-1782],[528,2,-1880]],ds:1600});
+P_('断桥残雪','西湖十景',531,-1874,8,60,[572,-1928],'白堤东端的第一座桥，单孔石拱，现在的桥身是 1921 年改建的。冬天雪后，桥拱朝阳的一面先化，远看像断开一样，一说景名由此而来。白娘子与许仙的故事也发生在这里。',{c:[[580,8.5,-1820],[526,5,-1881]],ds:1600});
 P_('花港观鱼','西湖十景',-600,1240,5,75,[-566,1203],'苏堤南段以西。南宋内侍卢允升在花家山下建园养鱼，后来扩成大公园，有红鱼池、牡丹园和临湖的大草坪。',{ds:1500});
-P_('柳浪闻莺','西湖十景',872,96,7,60,[880,120],'西湖东南岸，南宋是御花园聚景园。沿湖种满垂柳，春天风起时像绿浪，树间有黄莺叫。',{c:[[806,9,128],[890,4,88]],ds:1400});
+P_('柳浪闻莺','西湖十景',872,96,7,60,[880,120],'西湖东南岸，南宋是御花园聚景园。沿湖种满垂柳，春天风起时像绿浪，树间有黄莺叫。',{c:[[777,5.4,137],[862,5.4,108]],ds:1400});
 P_('三潭印月','西湖十景',-152,532,4,46,[-55,462],'小瀛洲南面湖里的三座小石塔，高 2 米多，彼此相距 62 米。塔身是中空的圆球，开五个圆孔，夜里点灯，灯光从孔里映到水上，像许多个小月亮。一元纸币背面的图案就是这里。',{c:[[-126,3.6,484],[-156,1.4,530]],ds:1300,g:0});
 P_('双峰插云','西湖十景',-2249,-652,7,40,[-2240,-660],'南高峰和北高峰遥遥相对，云低的时候，两座峰尖从云里露出来。碑亭在洪春桥边。',{ds:900});
 P_('雷峰夕照','西湖十景',337,1121,84,170,[337,1168],'夕照山上的雷峰塔。旧塔建于北宋太平兴国二年（977），1924 年倒塌。现在的塔 2002 年落成，高 71.68 米，台基罩着旧塔遗址，塔身八面五层，深青铜瓦、金色塔刹。黄昏时太阳落在塔后，最好看。',{ds:6000,k:.4,m:'匾：雷峯塔。'});
@@ -2552,12 +2555,12 @@ P_('太子湾公园','南山一带',-399,1690,8,110,[-380,1665],'苏堤南口对
 P_('苏堤六桥','苏堤西线',-644,288,8,52,[-640,268],'眼前是望山桥，站在桥上往西能看见丁家山和西边的群山。六座桥从南到北是映波、锁澜、望山、压堤、东浦、跨虹。',{ds:900});
 P_('玉带晴虹','苏堤西线',-1010,-690,11,42,[-982,-700],'金沙港的石拱桥，桥顶有亭，清雍正年间列入“西湖十八景”。',{ds:900});
 P_('郭庄','苏堤西线',-1338,-211,10,70,[-1345,-170],'清光绪年间的私家园林，借苏堤和里湖作景。',{ds:900});
-P_('杨公堤','苏堤西线',-1364,-125,6,70,[-1358,-60],'明弘治年间知府杨孟瑛疏浚西湖时筑，与苏堤平行，也有六座桥。',{c:[[-1350,5.5,-22],[-1366,2.5,-130]],ds:800});
+P_('杨公堤','苏堤西线',-1364,-125,6,70,[-1358,-60],'明弘治年间知府杨孟瑛疏浚西湖时筑，与苏堤平行，也有六座桥。',{c:[[-1327,13.5,-2],[-1361,7.5,-112]],ds:800});
 P_('三台阁','苏堤西线',-1953,1386,24,80,[-1946,1398],'三台山上的观景阁，往东看是整片湖面。',{ds:2200});
 P_('六和塔','南山一带',-1432,5062,66,120,[-1432,5092],'钱塘江边月轮山上。始建于北宋开宝三年（970），砖砌塔芯是南宋重建的，外面十三层木檐为清光绪年间所加，高 59.89 米，里面其实只有七层。',{ds:6000,k:.5});
 P_('钱塘江大桥','南山一带',-620,5500,22,420,[-815,5020],'茅以升主持设计，1937 年建成，上层走汽车、下层走火车，正桥十六孔。',{c:[[-1080,70,5190],[-610,4,5500]],ds:5000,g:0});
 P_('八卦田','南山一带',500,3380,10,190,[470,3290],'八边形的田，中间是阴阳鱼。相传是南宋皇帝亲耕的籍田。',{ds:1500});
-P_('玉皇山','南山一带',-133,3020,14,120,[-120,3000],'山顶有福星观，北看西湖，南看钱塘江。',{ds:2600});
+P_('玉皇山','南山一带',-133,3020,14,62,[-120,3060],'山顶有福星观，北看西湖，南看钱塘江。',{ds:2600});
 P_('灵隐飞来峰','灵隐',LYC.x-10,LYC.z-60,70,330,[-4205,205],'这里是粗略的模型。点“进入精细版”，就能走进单独做好的灵隐飞来峰：石窟造像、冷泉溪、五座大殿和天竺三寺都在里面。',{ds:9000,ly:1,l:[-4290,70,140]});
 P_('北高峰','灵隐',-4752,-436,16,150,[-4740,-425],'海拔 314 米，峰顶是灵顺寺，也就是“天下第一财神庙”。',{ds:3200});
 /* 视角 */
@@ -2579,7 +2582,7 @@ const RSTART={ten:[640,-1965],bai:[640,-1965],su:[-262,1262],lf:[262,1340],yz:[-
 
 /* 介绍框里的匾联原文与撰书人；位置是自己定的、说法不一的，照实写。新加三处景点 */
 P_('岳飞墓','北山白堤',-1097,-1161,8,40,[-1085.6,-1161],'墓园在忠烈祠西南，墓阙朝东。左边圆丘是岳飞墓，右边稍小的是岳云墓，各立一碑。四个铁铸跪像没有做。',{ds:700,m:'碑：宋岳鄂王墓、宋继忠侯岳云墓。\n墓阙联（刻在朝墓的一面，进门回头看）：青山有幸埋忠骨；白铁无辜铸佞臣。（松江女史徐氏撰，陆维钊书）'});
-P_('西湖天下景','孤山',-452,-1007,8,30,[-452.2,-1000],'中山公园里的方亭，亭名取自苏轼“西湖天下景”诗句。这副叠字联正读倒读都通。亭子的准确位置是推定的。',{ds:600,m:'匾、联白底黑字。\n联：水水山山处处明明秀秀；晴晴雨雨时时好好奇奇。（黄文中撰并书）'});
+P_('西湖天下景','孤山',-452,-1007,8,30,[-452.2,-1000],'中山公园里的方亭，亭名取自苏轼“西湖天下景”诗句。这副叠字联正读倒读都通。亭子的准确位置是推定的。',{ds:600,c:[[-438,21.6,-993.5],[-452,19.3,-1007]],m:'匾、联白底黑字。\n联：水水山山处处明明秀秀；晴晴雨雨时时好好奇奇。（黄文中撰并书）'});
 P_('慕才亭','北山白堤',-747,-1127,7,26,[-754.6,-1129.4],'西泠桥头的六角石亭，亭下是南齐歌伎苏小小的墓。石柱里外共刻十二副联，这里刻了六副。',{ds:700,m:'碑：钱塘苏小小之墓。\n外面三副：湖山此地曾埋玉；风月其人可铸金。（马世晓书；“风月”一作“花月”）\n千载芳名留古迹；六朝韵事著西泠。（金新书）\n桃花流水杳然去；油壁香车不再逢。（俞樾集句）\n朝里三副：灯火疏帘，尽有佳人居北里；笙歌画舫，独教芳冢占西泠。\n几辈英雄，拜倒石榴裙下；六朝金粉，尚留抔土垄中。\n十载青衫频吊古；一抔黄土永埋香。'});
 {const M=(n,s,k)=>{const p=PL.find(q=>q.n===n);if(!p){console.warn('没有景点',n);return}p.m=k?s:(p.m?p.m+'\n':'')+s};
 M('平湖秋月','匾：平湖秋月。\n联：万顷湖平长似镜；四时月好最宜秋。（石治棠撰，李长路书）\n两边：穿牖而来，夏日清风冬日日；卷帘相见，前山明月后山山。（骆成骧撰，萧娴书）\n背面：欲把西湖比西子；更邀明月说明年。（集句）');
@@ -2693,7 +2696,7 @@ const topAt=(x,z)=>{let h=max(inB(x,z,4)?hAt(x,z):wH(x,z),lkD(x,z)<0?.12:-99,rvD
 const BX=[BX0+60,BX1-60,BZ0+60,BZ1-60];
 // 一段视线被树冠挡住多少：逐株按树冠椭球算
 const treeHit=(a,b)=>{let c=0;const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=hypot(dx,dy,dz);if(L>420)return 0;nearTrees(min(a[0],b[0])-9,min(a[2],b[2])-9,max(a[0],b[0])+9,max(a[2],b[2])+9,t=>{const q=t.L.t,R=(q.RR||1)*t.s*.92+.3,cb=(q.cb||0)*t.s,cy=t.y+max(t.cy,cb*.5+t.cy*.5),h=max(1,(t.y+t.cy*2-t.y-cb)*.5)+.3;const ox=(a[0]-t.x)/R,oy=(a[1]-cy)/h,oz=(a[2]-t.z)/R,ex=dx/R,ey=dy/h,ez=dz/R,A=ex*ex+ey*ey+ez*ez,B=ox*ex+oy*ey+oz*ez,C=ox*ox+oy*oy+oz*oz-1,D=B*B-A*C;if(D<=0)return;const s=sqrt(D),u0=max(0,(-B-s)/A),u1=min(.82,(-B+s)/A);if(u1>u0)c+=(u0<=0?3:.7+1.2*(1-u0))*min(1,(u1-u0)*L/2.5)});return c};
-const orbP=p=>{if(p.c)return[V(...p.c[0]),V(...p.c[1])];const d=p.v*(innerWidth<innerHeight?min(1.7,1.05*innerHeight/innerWidth):1),l=V(...(p.l||p.p)),base=p.s?atan2(p.s[0]-p.p[0],p.s[1]-p.p[2]):0;let best=null,bs=1e9;for(const kd of[1,.78,1.25])for(const kh of[.34,.2,.55])for(const a of[.4,-.4,0,.7,-.7,1.05,-1.05,1.5,-1.5,2.1,-2.1,PI]){const x=p.p[0]+sin(base+a)*d*kd,z=p.p[2]+cos(base+a)*d*kd,y=max(l.y+d*kd*kh,hAt(x,z)+2.2);let c=abs(a)*.6+(kd===1?0:.35)+(kh===.34?0:.3);for(let k=1;k<10;k++){const u=k/10,X=lerp(x,p.p[0],u),Z=lerp(z,p.p[2],u),Y=lerp(y,l.y,u);if(u<.78&&rhAt(X,Z)>Y)c+=.6;if(hAt(X,Z)>Y)c+=1.4;}c+=treeHit([x,y,z],[p.p[0],l.y,p.p[2]]);if(c<bs){bs=c;best=[x,y,z]}}return[V(...best),V(p.p[0],(l.y+p.p[1])/2-1,p.p[2])]};
+const orbP=p=>{if(p.c){const[a,b]=p.c;return[V(a[0],max(a[1],hAt(a[0],a[2])+2.2),a[2]),V(...b)]}const d=p.v*(innerWidth<innerHeight?min(1.7,1.05*innerHeight/innerWidth):1),l=V(...(p.l||p.p)),base=p.s?atan2(p.s[0]-p.p[0],p.s[1]-p.p[2]):0;let best=null,bs=1e9;for(const kd of[1,.78,1.25])for(const kh of[.34,.2,.55])for(const a of[.4,-.4,0,.7,-.7,1.05,-1.05,1.5,-1.5,2.1,-2.1,PI]){const x=p.p[0]+sin(base+a)*d*kd,z=p.p[2]+cos(base+a)*d*kd,y=max(l.y+d*kd*kh,hAt(x,z)+2.2);let c=abs(a)*.6+(kd===1?0:.35)+(kh===.34?0:.3);for(let k=1;k<10;k++){const u=k/10,X=lerp(x,p.p[0],u),Z=lerp(z,p.p[2],u),Y=lerp(y,l.y,u);if(u<.78&&rhAt(X,Z)>Y)c+=.6;if(hAt(X,Z)>Y)c+=1.4;}c+=treeHit([x,y,z],[p.p[0],l.y,p.p[2]]);if(c<bs){bs=c;best=[x,y,z]}}return[V(...best),V(p.p[0],(l.y+p.p[1])/2-1,p.p[2])]};
 /* 屏幕上点中哪艘画舫：按船头到船尾的线段算，手指多留余地 */
 const _h0=V(),_h1=V(),hov={x:-1,y:-1,b:null};
 function boatHit(cx,cy,pad){let best=null,bs=1;for(const b of BOATS){if(b.k||!b.m||b===RD.b&&RD.on)continue;const d=hypot(b.p.x-pos.x,pos.y,b.p.z-pos.z);if(d>5200)continue;const c=cos(b.p.ry)*10.5*b.sc,s=-sin(b.p.ry)*10.5*b.sc,P=(v,k)=>{v.set(b.p.x+c*k,2.6*b.sc,b.p.z+s*k).project(camera);return v.z<1?[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]:null},A=P(_h0,-1),B=P(_h1,1);if(!A||!B)continue;const dx=B[0]-A[0],dy=B[1]-A[1],l=dx*dx+dy*dy,t=l?clamp(((cx-A[0])*dx+(cy-A[1])*dy)/l):0,r=max(pad,3.2*b.sc/d*innerHeight/(2*Math.tan(camera.fov*PI/360))+4),e=hypot(cx-A[0]-dx*t,cy-A[1]-dy*t)/r;if(e<bs&&seen(tv.set(b.p.x,5,b.p.z),pos)){bs=e;best=b}}return best}
